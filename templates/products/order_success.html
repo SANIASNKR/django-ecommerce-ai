@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center bg-white p-10 rounded shadow">
+    <h2 class="text-3xl font-bold mb-4">🎉 Order Placed Successfully!</h2>
+    <p class="text-gray-600 mb-6">
+        Your order number is <strong>#{{ order_id }}</strong>
+    </p>
+    <a href="{% url 'product_list' %}"
+       class="bg-black text-white px-6 py-3 rounded">
+        Continue Shopping
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-semibold mb-6">Checkout</h2>
+
+<div class="grid grid-cols-2 gap-8">
+
+    <!-- ADDRESS FORM -->
+    <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-lg font-semibold mb-4">Shipping Address</h3>
+
+        <form method="POST">
+        {% csrf_token %}
+
+            <input type="text" placeholder="Full Name"
+                   class="w-full border p-2 mb-3 rounded">
+
+            <input type="text" placeholder="Address"
+                   class="w-full border p-2 mb-3 rounded">
+
+            <input type="text" placeholder="City"
+                   class="w-full border p-2 mb-3 rounded">
+
+            <input type="text" placeholder="Pincode"
+                   class="w-full border p-2 mb-3 rounded">
+
+            <input type="text" placeholder="Phone Number"
+                   class="w-full border p-2 mb-3 rounded">
+        </form>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-lg font-semibold mb-4">Order Summary</h3>
+
+        {% for item in cart_items %}
+        <div class="flex justify-between mb-2">
+            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+            <span>₹{{ item.subtotal }}</span>
+        </div>
+        {% endfor %}
+
+        <hr class="my-4">
+
+        <div class="flex justify-between font-bold text-lg">
+            <span>Total</span>
+            <span>₹{{ total }}</span>
+        </div>
+
+        <button type="submit"
+        class="w-full bg-black text-white py-3 mt-6 rounded">
+        Place Order
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}

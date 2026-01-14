@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-semibold mb-6">Your Cart</h2>
+
+{% if cart_items %}
+
+<table class="w-full bg-white shadow rounded">
+
+    <!-- TABLE HEADER -->
+    <thead>
+        <tr class="border-b">
+            <th class="p-4 text-left">Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+
+    <!-- TABLE BODY -->
+    <tbody>
+
+        {% for item in cart_items %}
+        <tr class="border-b">
+
+            <!-- PRODUCT INFO -->
+            <td class="p-4 flex items-center gap-4">
+                <img src="{{ item.product.image.url }}" class="w-16 h-16 object-contain">
+                <span>{{ item.product.name }}</span>
+            </td>
+
+            <!-- QUANTITY CONTROL -->
+            <td class="text-center">
+
+                <!-- DECREASE -->
+                <a href="{% url 'decrease_quantity' item.product.id %}"
+                   class="px-2 py-1 bg-gray-200 rounded">
+                    −
+                </a>
+
+                <!-- CURRENT QTY -->
+                <span class="px-3 font-semibold">
+                    {{ item.quantity }}
+                </span>
+
+                <!-- INCREASE -->
+                <a href="{% url 'increase_quantity' item.product.id %}"
+                   class="px-2 py-1 bg-gray-200 rounded">
+                    +
+                </a>
+
+            </td>
+
+            <!-- PRICE -->
+            <td class="text-center">
+                ₹{{ item.product.price }}
+            </td>
+
+            <!-- SUBTOTAL -->
+            <td class="text-center font-semibold">
+                ₹{{ item.subtotal }}
+            </td>
+
+            <!-- REMOVE BUTTON -->
+            <td class="text-center">
+                <a href="{% url 'remove_from_cart' item.product.id %}"
+                   class="text-red-500 hover:text-red-700 font-bold">
+                    ✖
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </tbody>
+</table>
+
+<!-- TOTAL + CHECKOUT -->
+<div class="text-right mt-6">
+    <p class="text-xl font-bold">
+        Total: ₹{{ total }}
+    </p>
+
+    <a href="{% url 'checkout' %}"
+   class="bg-black text-white px-6 py-3 mt-4 rounded inline-block">
+    Proceed to Checkout
+</a>
+
+</div>
+
+{% else %}
+
+<p>Your cart is empty.</p>
+
+{% endif %}
+
+{% endblock %}
